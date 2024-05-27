@@ -153,7 +153,6 @@ miFuturo.onComplete {
 * Go by Example - Goroutines: https://gobyexample.com/goroutines
 * Go by Example - Channels: https://gobyexample.com/channels
 * Futures and Promises in Scala Documentation: https://docs.scala-lang.org/overviews/core/futures.html
-* Scala Exercises - Concurrency: https://www.scala-exercises.org/scala_tutorial/scala_concurrency
 * Akka Documentation: https://doc.akka.io/docs/akka/current/
 * Kotlin Documentation - Coroutines: https://kotlinlang.org/docs/coroutines-overview.html
 * Kotlin Coroutines by Example: https://kotlinlang.org/docs/coroutines-guide.html

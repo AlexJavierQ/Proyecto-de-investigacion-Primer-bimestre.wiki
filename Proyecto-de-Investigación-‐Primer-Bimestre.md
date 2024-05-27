@@ -148,3 +148,12 @@ miFuturo.onComplete {
 
 ## Bibliogrfias:
 * https://github.com/renzodamgo/Concurrency-in-Go/blob/main/parcial.02/2.a.go
+* Go Documentation - https://golang.org/doc/
+* Go Documentation - Concurrency: https://golang.org/doc/effective_go.html#concurrency
+* Go by Example - Goroutines: https://gobyexample.com/goroutines
+* Go by Example - Channels: https://gobyexample.com/channels
+* Scala Documentation - Concurrency (Futures and Promises): https://docs.scala-lang.org/scala3/book/concurrency-tools.html
+* Akka Documentation: https://doc.akka.io/docs/akka/current/
+* Kotlin Documentation - Coroutines: https://kotlinlang.org/docs/coroutines-overview.html
+* Kotlin Coroutines by Example: https://kotlinlang.org/docs/coroutines-guide.html
+* Kotlin Programming - Concurrency: https://kotlinlang.org/docs/multiplatform-concurrency.html

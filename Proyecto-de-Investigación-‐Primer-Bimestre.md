@@ -145,3 +145,6 @@ miFuturo.onComplete {
 ### _5. Priority Inversion:_
 * Uso de técnicas como la herencia de prioridad (Priority Inheritance) en sistemas con planificación de prioridad.
 * Diseñar sistemas donde las coroutines de alta prioridad no se vean bloqueadas por coroutines de baja prioridad.
+
+## Bibliogrfias:
+* https://github.com/renzodamgo/Concurrency-in-Go/blob/main/parcial.02/2.a.go

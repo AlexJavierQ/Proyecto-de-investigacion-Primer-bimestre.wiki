@@ -155,5 +155,5 @@ miFuturo.onComplete {
 * Futures and Promises in Scala Documentation: https://docs.scala-lang.org/overviews/core/futures.html
 * Akka Documentation: https://doc.akka.io/docs/akka/current/
 * Kotlin Documentation - Coroutines: https://kotlinlang.org/docs/coroutines-overview.html
-* Kotlin Coroutines by Example: https://kotlinlang.org/docs/coroutines-guide.html
-* Kotlin Programming - Concurrency: https://kotlinlang.org/docs/multiplatform-concurrency.html
+* Kotlin Coroutines Guide: https://kotlinlang.org/docs/coroutines-guide.html
+* Kotlin Programming - Concurrency Basics: https://play.kotlinlang.org/byExample/Advanced/01_Coroutines

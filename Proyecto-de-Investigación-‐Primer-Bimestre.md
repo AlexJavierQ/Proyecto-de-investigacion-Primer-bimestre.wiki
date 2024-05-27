@@ -13,12 +13,28 @@ go miFuncion()
 ```
 ### _Canales_
 Los canales en Go se utilizan para la comunicación segura entre goroutines. Proveen una forma de enviar y recibir valores entre goroutines, lo que facilita la sincronización y evita el uso compartido inseguro de datos. Se pueden crear canales y enviar/recibir datos de la siguiente manera:
-
 ```go
 ch := make(chan int)
 ch <- 42
 valor := <-ch
 ```
+# _Sync.Mutex_
+El paquete sync en Go proporciona primitivas de sincronización para gestionar la concurrencia.
+Un Mutex (mutual exclusion) es una herramienta para proteger el acceso a secciones críticas del código, asegurando que solo una goroutine pueda ejecutar esa sección a la vez.
+
+Métodos:
+Lock(): Adquiere el bloqueo del mutex. Si el mutex ya está bloqueado, la goroutine se bloquea hasta que el mutex esté disponible.
+Unlock(): Libera el bloqueo del mutex, permitiendo que otras goroutines puedan adquirirlo.
+
+```go
+import (
+	"sync"
+)
+
+m := new(sync.Mutex)
+```
+
+El paquete sync en Go proporciona primitivas de sincronización para gestionar la concurrencia.
 ## Similitudes y Diferencias con el Modelo Basado en Hilos de Java
 ### _Similitudes_
 1. **Concurrencia**: Ambos lenguajes permiten la ejecución concurrente de tareas.

@@ -2,7 +2,7 @@
 ## Introducción
 En esta sección, exploraremos los modelos de programación concurrente utilizados en Go y compararemos sus similitudes y diferencias con el modelo basado en hilos utilizado en Java. También analizaremos cómo Go maneja problemas comunes en programación concurrente.
 # Modelo de Concurrencia en Go
-### Goroutines
+### _Goroutines_
 En Go, las goroutines son una forma ligera de ejecutar funciones concurrentemente. Son más ligeras que los hilos en Java, lo que permite lanzar miles o incluso millones de goroutines en un solo programa sin un consumo significativo de memoria. Las goroutines son gestionadas por el runtime de Go, lo que permite una gestión eficiente y escalable de la concurrencia.
 
 Para crear una goroutine, simplemente se antepone la palabra clave go a una llamada de función:
@@ -10,7 +10,7 @@ Para crear una goroutine, simplemente se antepone la palabra clave go a una llam
 ```go
 go miFuncion()
 ```
-### Canales
+### _Canales_
 Los canales en Go se utilizan para la comunicación segura entre goroutines. Proveen una forma de enviar y recibir valores entre goroutines, lo que facilita la sincronización y evita el uso compartido inseguro de datos. Se pueden crear canales y enviar/recibir datos de la siguiente manera:
 
 ```go
@@ -19,15 +19,15 @@ ch <- 42
 valor := <-ch
 ```
 ## Similitudes y Diferencias con el Modelo Basado en Hilos de Java
-### Similitudes
+### _Similitudes_
 1. **Concurrencia**: Ambos lenguajes permiten la ejecución concurrente de tareas.
 2. **Sincronización**: Tanto Java como Go proporcionan mecanismos para sincronizar tareas concurrentes y evitar problemas de concurrencia.
-### Diferencias
+### _Diferencias_
 1. **Peso Ligero:** Las goroutines son mucho más ligeras en comparación con los hilos de Java, lo que permite una mayor cantidad de tareas concurrentes.
 2. **Comunicación:** Go utiliza canales para la comunicación entre goroutines, mientras que en Java se suelen usar mecanismos como synchronized, wait(), notify(), notifyAll(), y otras clases de la biblioteca java.util.concurrent.
 3. **Gestión de Concurrencia:** El runtime de Go gestiona la ejecución de goroutines, mientras que en Java, el desarrollador tiene más control sobre la creación y gestión de hilos.
 # Intercambio de Datos y Trabajo Colaborativo en Otros Lenguajes
-### Kotlin
+## Kotlin
 Kotlin utiliza coroutines para manejar la concurrencia de una manera más eficiente y sencilla. Las coroutines de Kotlin son similares a las goroutines en Go, permitiendo la ejecución de código de manera asíncrona sin bloquear hilos.
 
 * ***Coroutines:*** Kotlin proporciona un soporte robusto para coroutines a través de la biblioteca ***"kotlinx.coroutines"***. Las coroutines permiten la suspensión y reanudación del código sin bloquear los hilos subyacentes, facilitando la programación asíncrona y concurrente.
@@ -55,7 +55,7 @@ fun main() = runBlocking {
 }
 
 ```
-### Scala
+## Scala
 Scala utiliza el modelo de actores (inspirado en Erlang) a través del framework Akka, y también soporta futuros y promesas para manejar tareas asíncronas.
 
 * ***Akka Actors:*** Los actores se comunican mediante el envío de mensajes, similar a las goroutines y canales en Go.
@@ -97,19 +97,51 @@ miFuturo.onComplete {
 
 ## Evitar Problemas Comunes en Programación Concurrente
 ## Go (Golang)
-### 1. Data Race Condition:
+### _1. Data Race Condition:_
 * Uso de canales para pasar datos entre goroutines en lugar de compartir memoria.
 * Uso de la herramienta de detección de carreras de datos (go run -race).
-### 2. Deadlock:
+### _2. Deadlock:_
 * Diseñar cuidadosamente el uso de canales y evitar ciclos de espera circular.
 * Usar select para manejar múltiples canales y evitar bloqueos.
-### 3. Livelock:
+### _3. Livelock:_
 * Similar al deadlock, pero con goroutines que cambian de estado sin progresar.
 * Implementar timeouts y condiciones de espera limitadas en los selectores de canales.
-### 4. Resource Starvation:
+### _4. Resource Starvation:_
 * Utilizar patrones de diseño que aseguren un uso justo de los recursos.
 * Implementar límites y mecanismos de retroceso para gestionar la carga de trabajo.
-### 5. Priority Inversion:
+### _5. Priority Inversion:_
 * No es un problema común en Go debido a la naturaleza cooperativa de la planificación de goroutines.
 * Diseñar sistemas donde las goroutines de alta prioridad no se vean obstaculizadas por las de baja prioridad.
 
+## **Scala**
+### _1. Data Race Condition:_
+* Uso de synchronized y ReentrantLock para proteger secciones críticas.
+* Uso de actores en Akka para encapsular estado mutable y evitar accesos concurrentes no controlados.
+### _2. Deadlock:_
+* Evitar bloqueos anidados y diseñar flujos de trabajo para minimizar la dependencia circular.
+* Uso de tryLock con tiempos de espera para evitar bloqueos permanentes.
+### _3. Livelock:_
+* Implementar políticas de backoff y retry para evitar ciclos de reintentos continuos.
+* Diseñar sistemas donde las operaciones de reintento tengan una lógica de espera exponencial o limitada.
+### _4. Resource Starvation:_
+* Uso de ExecutionContext y ThreadPoolExecutor para gestionar hilos de manera justa.
+* Monitorear y ajustar las políticas de planificación de hilos para asegurar una distribución equitativa de los recursos.
+### _5. Priority Inversion:_
+* Uso de técnicas como la herencia de prioridad (Priority Inheritance) en sistemas con planificación de prioridad.
+* Diseñar sistemas donde los actores de alta prioridad no se vean bloqueados por actores de baja prioridad.
+## **Kotlin**
+### _1. Data Race Condition:_
+* Uso de @Synchronized y ReentrantLock para proteger secciones críticas.
+* Uso de coroutines y Mutex para evitar accesos concurrentes no controlados.
+### _2. Deadlock:_
+* Evitar bloqueos anidados y diseñar flujos de trabajo para minimizar la dependencia circular.
+* Uso de withTimeout en coroutines para evitar bloqueos permanentes.
+### _3. Livelock:_
+* Implementar políticas de backoff y retry para evitar ciclos de reintentos continuos.
+* Diseñar sistemas donde las operaciones de reintento tengan una lógica de espera exponencial o limitada.
+### _4. Resource Starvation:_
+* Uso de Dispatchers para gestionar la distribución de coroutines de manera justa.
+* Monitorear y ajustar las políticas de planificación de coroutines para asegurar una distribución equitativa de los recursos.
+### _5. Priority Inversion:_
+* Uso de técnicas como la herencia de prioridad (Priority Inheritance) en sistemas con planificación de prioridad.
+* Diseñar sistemas donde las coroutines de alta prioridad no se vean bloqueadas por coroutines de baja prioridad.

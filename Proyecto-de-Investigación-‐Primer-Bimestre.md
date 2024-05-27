@@ -1,6 +1,7 @@
 # Modelos de Programación Concurrente en Go
 ## Introducción
-En esta sección, exploraremos los modelos de programación concurrente utilizados en Go y compararemos sus similitudes y diferencias con el modelo basado en hilos utilizado en Java. También analizaremos cómo Go maneja problemas comunes en programación concurrente.
+La programación concurrente es esencial en el desarrollo de sistemas modernos, permitiendo que múltiples tareas se ejecuten simultáneamente para mejorar el rendimiento y la capacidad de respuesta de las aplicaciones. 
+Go, también conocido como Golang, es un lenguaje de programación desarrollado por Google que se destaca por su soporte nativo para la programación concurrente. En Go, el modelo de concurrencia se basa en goroutines y canales.
 # Modelo de Concurrencia en Go
 ### _Goroutines_
 En Go, las goroutines son una forma ligera de ejecutar funciones concurrentemente. Son más ligeras que los hilos en Java, lo que permite lanzar miles o incluso millones de goroutines en un solo programa sin un consumo significativo de memoria. Las goroutines son gestionadas por el runtime de Go, lo que permite una gestión eficiente y escalable de la concurrencia.

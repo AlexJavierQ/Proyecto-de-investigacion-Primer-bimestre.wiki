@@ -34,7 +34,6 @@ import (
 m := new(sync.Mutex)
 ```
 
-El paquete sync en Go proporciona primitivas de sincronización para gestionar la concurrencia.
 ## Similitudes y Diferencias con el Modelo Basado en Hilos de Java
 ### _Similitudes_
 1. **Concurrencia**: Ambos lenguajes permiten la ejecución concurrente de tareas.

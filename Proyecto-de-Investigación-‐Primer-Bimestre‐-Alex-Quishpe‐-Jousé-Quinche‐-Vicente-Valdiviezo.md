@@ -71,6 +71,45 @@ fun main() = runBlocking {
 }
 
 ```
+## Scala
+Scala utiliza el modelo de actores (inspirado en Erlang) a través del framework Akka, y también soporta futuros y promesas para manejar tareas asíncronas.
+
+* ***Akka Actors:*** Los actores se comunican mediante el envío de mensajes, similar a las goroutines y canales en Go.
+* ***Futures and Promises:*** Para manejar tareas asíncronas y sus resultados.
+
+ ***Ejemplo con Akka Actors***
+```scala
+import akka.actor.{Actor, ActorSystem, Props}
+
+class MiActor extends Actor {
+  def receive = {
+    case "hola" => println("Hola desde un actor")
+  }
+}
+
+object Main extends App {
+  val system = ActorSystem("MiSistema")
+  val actor = system.actorOf(Props[MiActor], name = "miActor")
+  actor ! "hola"
+}
+```
+ ***Ejemplo con Futures***
+```scala
+import scala.concurrent.ExecutionContext.Implicits.global
+import scala.concurrent.Future
+
+val miFuturo = Future {
+  // Simular una tarea larga
+  Thread.sleep(1000)
+  42
+}
+
+miFuturo.onComplete {
+  case Success(resultado) => println(s"Resultado: $resultado")
+  case Failure(e) => println(s"Fallo: $e")
+}
+
+```
 ## Evitar Problemas Comunes en Programación Concurrente
 ## Go (Golang)
 ### _1. Data Race Condition:_
@@ -105,7 +144,24 @@ fun main() = runBlocking {
 ### _5. Priority Inversion:_
 * Uso de técnicas como la herencia de prioridad (Priority Inheritance) en sistemas con planificación de prioridad.
 * Diseñar sistemas donde las coroutines de alta prioridad no se vean bloqueadas por coroutines de baja prioridad.
-
+## **Scala**
+### _1. Data Race Condition:_
+* Uso de synchronized y ReentrantLock para proteger secciones críticas.
+* Uso de actores en Akka para encapsular estado mutable y evitar accesos concurrentes no controlados.
+### _2. Deadlock:_
+* Evitar bloqueos anidados y diseñar flujos de trabajo para minimizar la dependencia circular.
+* Uso de tryLock con tiempos de espera para evitar bloqueos permanentes.
+### _3. Livelock:_
+* Implementar políticas de backoff y retry para evitar ciclos de reintentos continuos.
+* Diseñar sistemas donde las operaciones de reintento tengan una lógica de espera exponencial o limitada.
+### _4. Resource Starvation:_
+* Uso de ExecutionContext y ThreadPoolExecutor para gestionar hilos de manera justa.
+* Monitorear y ajustar las políticas de planificación de hilos para asegurar una distribución equitativa de los recursos.
+### _5. Priority Inversion:_
+* Uso de técnicas como la herencia de prioridad (Priority Inheritance) en sistemas con planificación de prioridad.
+* Diseñar sistemas donde los actores de alta prioridad no se vean bloqueados por actores de baja prioridad.
+* Futures and Promises in Scala Documentation: https://docs.scala-lang.org/overviews/core/futures.html
+* Akka Documentation: https://doc.akka.io/docs/akka/current/
 ## Bibliogrfias:
 * https://github.com/renzodamgo/Concurrency-in-Go/blob/main/parcial.02/2.a.go
 * Go Documentation - https://golang.org/doc/
